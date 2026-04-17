@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KINETICS - Dashboard</title>
+    <meta name="description" content="Real-time Healthcare Monitoring Dashboard">
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Socket.io Library -->
+    <script src="http://localhost:3000/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <header class="dashboard-header">
+        <div class="logo-section">
+            <h1>KINETICS</h1>
+        </div>
+        <div class="user-section">
+            <span class="welcome-text">Welcome, <strong id="userNameDisplay">User</strong></span>
+            <button id="logoutBtn" class="btn-logout">Logout</button>
+        </div>
+    </header>
+
+    <main class="dashboard-main">
+        <h2 class="dashboard-title">Live Patient Vitals</h2>
+        
+        <div class="metrics-grid">
+            <!-- Patient ID -->
+            <div class="metric-card" style="border-left-color: var(--accent-teal);">
+                <div class="metric-header">
+                    <span class="metric-icon">👤</span>
+                    <span>Patient ID</span>
+                </div>
+                <div class="metric-value" id="patientId">--</div>
+            </div>
+
+            <!-- Heart Rate -->
+            <div class="metric-card" style="border-left-color: #ef4444;">
+                <div class="metric-header">
+                    <span class="metric-icon">❤️</span>
+                    <span>Heart Rate</span>
+                </div>
+                <div class="metric-value">
+                    <span id="heartRate">--</span><span class="metric-unit">bpm</span>
+                </div>
+            </div>
+
+            <!-- SpO2 -->
+            <div class="metric-card" style="border-left-color: var(--accent-blue);">
+                <div class="metric-header">
+                    <span class="metric-icon">🫁</span>
+                    <span>Oxygen Level (SpO2)</span>
+                </div>
+                <div class="metric-value">
+                    <span id="spo2">--</span><span class="metric-unit">%</span>
+                </div>
+            </div>
+
+            <!-- Location -->
+            <div class="metric-card" style="border-left-color: #f59e0b;">
+                <div class="metric-header">
+                    <span class="metric-icon">📍</span>
+                    <span>Location</span>
+                </div>
+                <div class="location-value">
+                    Lat: <span id="locationLat">--</span>
+                </div>
+                <div class="location-value">
+                    Lng: <span id="locationLng">--</span>
+                </div>
+            </div>
+
+            <!-- Status -->
+            <div class="metric-card status-card" id="statusCard">
+                <div class="metric-header">
+                    <span class="metric-icon">🏥</span>
+                    <span>Current Status</span>
+                </div>
+                <div class="metric-value">
+                    <div id="statusBadge" class="status-badge status-safe">SAFE</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

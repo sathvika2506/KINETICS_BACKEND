@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<button onclick="sendData()">Send Data</button>
+
+<script>
+function sendData() {
+  fetch("http://localhost:3000/api/data", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      heartRate: 85,
+      spo2: 96,
+      fallDetected: false,
+      latitude: 12.97,
+      longitude: 77.59
+    })
+  })
+  .then(res => res.json())
+  .then(data => console.log(data))
+  .catch(err => console.error(err));
+}
+</script>
+
+</body>
+</html>
